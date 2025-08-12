@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omnichannel Marketing Analytics Maturity Assessment | Grazitti Interactive</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Landing Page -->
+    <section id="landing-page" class="page-section active">
+        <div class="container">
+            <header class="header">
+                <div class="logo">
+                    <h1>Grazitti Interactive</h1>
+                    <span class="tagline">Digital Marketing Excellence</span>
+                </div>
+            </header>
+            
+            <div class="hero-section">
+                <h1 class="hero-title">Discover Your Omnichannel Marketing Analytics Maturity</h1>
+                <p class="hero-subtitle">Evaluate your organization's readiness for unified customer experience analytics</p>
+                
+                <div class="value-proposition">
+                    <p>A comprehensive 48-point assessment to evaluate your omnichannel marketing analytics capabilities across data integration, technology stack, measurement frameworks, and organizational readiness.</p>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">📊</div>
+                            <h3>Instant Maturity Score</h3>
+                            <p>Get your personalized maturity level and recommendations</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🎯</div>
+                            <h3>Category Breakdown</h3>
+                            <p>Detailed analysis across 5 key omnichannel domains</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🚀</div>
+                            <h3>Actionable Insights</h3>
+                            <p>Strategic recommendations to accelerate your journey</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="email-capture-section">
+                    <form id="email-capture-form" class="email-form">
+                        <div class="form-group">
+                            <label for="user-email" class="form-label">Enter your email to begin assessment</label>
+                            <div class="input-group">
+                                <input type="email" id="user-email" class="form-control" placeholder="your.email@company.com" required>
+                                <button type="submit" class="btn btn--primary">Start Assessment</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Interface -->
+    <section id="assessment-page" class="page-section">
+        <div class="container">
+            <div class="assessment-header">
+                <div class="logo">
+                    <h2>Grazitti Interactive</h2>
+                </div>
+                <div class="progress-overview">
+                    <div class="progress-text">
+                        <span id="current-category">Data Foundation & Integration</span>
+                        <span id="progress-counter">1 of 5 categories</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="assessment-content">
+                <div class="category-navigation">
+                    <button class="category-tab active" data-category="data_foundation">Data Foundation</button>
+                    <button class="category-tab" data-category="technology_stack">Technology Stack</button>
+                    <button class="category-tab" data-category="measurement_analytics">Measurement & Analytics</button>
+                    <button class="category-tab" data-category="customer_experience">Customer Experience</button>
+                    <button class="category-tab" data-category="organizational_readiness">Organizational Readiness</button>
+                </div>
+                
+                <div id="assessment-categories">
+                    <!-- Categories will be dynamically generated -->
+                </div>
+                
+                <div class="assessment-controls">
+                    <button id="prev-category" class="btn btn--outline" disabled>Previous</button>
+                    <button id="next-category" class="btn btn--primary">Next Category</button>
+                    <button id="calculate-results" class="btn btn--primary" style="display: none;">View Results</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Page -->
+    <section id="results-page" class="page-section">
+        <div class="container">
+            <div class="results-header">
+                <div class="logo">
+                    <h2>Grazitti Interactive</h2>
+                </div>
+                <h1>Your Omnichannel Analytics Maturity Assessment</h1>
+            </div>
+            
+            <div class="results-content">
+                <div class="score-section">
+                    <div class="score-visual">
+                        <div class="score-circle">
+                            <div class="score-value" id="total-score">0</div>
+                            <div class="score-label">Maturity Score</div>
+                        </div>
+                        <div class="maturity-level">
+                            <div id="maturity-stage" class="stage-name">Foundation Stage</div>
+                            <div id="maturity-description" class="stage-description"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-breakdown">
+                        <h3>Category Breakdown</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="breakdown-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recommendations-section">
+                    <h3>Personalized Recommendations</h3>
+                    <div id="recommendations-list" class="recommendations-list">
+                        <!-- Recommendations will be dynamically generated -->
+                    </div>
+                    
+                    <div class="priority-areas">
+                        <h4>Priority Focus Areas</h4>
+                        <div id="priority-areas-list" class="priority-tags">
+                            <!-- Priority areas will be dynamically generated -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta-section">
+                    <h3>Next Steps</h3>
+                    <div class="cta-options">
+                        <button class="btn btn--primary btn--lg" id="download-report">
+                            📄 Download Detailed PDF Report
+                        </button>
+                        <button class="btn btn--outline btn--lg" id="schedule-consultation">
+                            📅 Schedule Consultation
+                        </button>
+                    </div>
+                    
+                    <div class="contact-form" id="contact-form" style="display: none;">
+                        <h4>Get in Touch</h4>
+                        <form id="consultation-form">
+                            <div class="form-group">
+                                <label for="contact-name" class="form-label">Name</label>
+                                <input type="text" id="contact-name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-company" class="form-label">Company</label>
+                                <input type="text" id="contact-company" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-phone" class="form-label">Phone</label>
+                                <input type="tel" id="contact-phone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message" class="form-label">Message (Optional)</label>
+                                <textarea id="contact-message" class="form-control" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn--primary">Submit Request</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="share-section">
+                    <h4>Share Your Results</h4>
+                    <div class="share-buttons">
+                        <button class="btn btn--outline btn--sm" id="share-linkedin">Share on LinkedIn</button>
+                        <button class="btn btn--outline btn--sm" id="retake-assessment">Retake Assessment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Calculating your maturity score...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
